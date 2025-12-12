@@ -94,6 +94,7 @@ return 110.0f - 25.0f * R;   // clamped to 70 to 100 %
 ### 5. 7-segment display board (CPLD)
 - The STM32 sends the reading over **UART**, through an **RS-485** link (a noise-resistant wired standard), to a CPLD board.
 - I wrote the **clock divider** and the **LED decoder** in **Verilog**. We first tried drawing the logic gates by hand, but switched to Verilog because it was faster to write and much easier to debug.
+- Full write-up and Verilog code: **[CPLD-UART-Display](https://github.com/hqnlin/CPLD-UART-Display)**.
 
 <p align="center">
   <img src="images/display_breadboard.jpg" alt="Display board prototype on breadboard" width="300">
@@ -138,4 +139,4 @@ Spo2.ioc         STM32CubeMX pin and peripheral set-up
 images/          Photos used in this README
 ```
 
-To build it, open the folder in **STM32CubeIDE** and build for the **Nucleo-L476RG**. The CPLD Verilog files are not included in this repository.
+To build it, open the folder in **STM32CubeIDE** and build for the **Nucleo-L476RG**. The CPLD Verilog code is in the [CPLD-UART-Display](https://github.com/hqnlin/CPLD-UART-Display) repository.
