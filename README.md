@@ -7,9 +7,10 @@ A working prototype of a fingertip pulse oximeter, like the ones used in hospita
 This was a team build. My main parts were the **signal conditioning amplifier**, the **LED control (PWM)**, the **heart rate code (FFT)**, and the **clock divider and 7-segment decoder** on the CPLD.
 
 <p align="center">
-  <img src="images/finger_probe_board.jpg" alt="Amplifier board with the finger probe lit up" width="420">
+  <img src="images/working_demo.gif" alt="The finished device showing live SpO2 and heart rate on the OLED" width="320">
+  <img src="images/finger_probe_board.jpg" alt="Amplifier board with the finger probe lit up" width="320">
 </p>
-<p align="center"><em>The signal conditioning board with the finger probe connected.</em></p>
+<p align="center"><em>Left: the finished device showing live SpO₂ and heart rate. Right: the signal conditioning board with the finger probe connected.</em></p>
 
 ---
 
@@ -81,11 +82,6 @@ float bpm = peak * (FS / n) * 60.0f;
 </details>
 
 The result is then smoothed (80% old value, 20% new value) so the number on screen does not jump around.
-
-<p align="center">
-  <img src="images/oled_demo.gif" alt="OLED screen test driven by the STM32" width="260">
-</p>
-<p align="center"><em>Early test of the OLED screen driven by the STM32.</em></p>
 
 ### 4. SpO₂ calculation
 Oxygen-rich blood absorbs red and IR light differently. Comparing the pulse (AC) and steady (DC) parts of each colour gives a ratio **R**, which maps to an oxygen level.
