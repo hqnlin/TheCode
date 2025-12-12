@@ -6,6 +6,11 @@ A working prototype of a fingertip pulse oximeter, like the ones used in hospita
 
 This was a team build. My main parts were the **signal conditioning amplifier**, the **LED control (PWM)**, the **heart rate code (FFT)**, and the **clock divider and 7-segment decoder** on the CPLD.
 
+<p align="center">
+  <img src="images/finger_probe_board.jpg" alt="Amplifier board with the finger probe lit up" width="420">
+</p>
+<p align="center"><em>The signal conditioning board with the finger probe connected.</em></p>
+
 ---
 
 ## At a glance
@@ -47,6 +52,11 @@ flowchart LR
 - Designed and built the amplifier stage that turns the weak photodiode signal into a clear PPG waveform that the ADC can read.
 - Tested it on a breadboard with an oscilloscope before moving it to the PCB.
 
+<p align="center">
+  <img src="images/ppg_scope.jpg" alt="PPG pulse waveforms on an oscilloscope" width="450">
+</p>
+<p align="center"><em>PPG signals on the oscilloscope. Each bump is one heartbeat.</em></p>
+
 ### 2. LED control with linked timers
 - Set up **TIM2** and **TIM3** to make two 80 Hz PWM signals (50% duty cycle). TIM3 is triggered by TIM2, so the red and IR LEDs are always out of phase and never on together.
 - Fixed a timing mismatch between the PWM and the sampling that was corrupting the OLED output, by checking the waveforms on an oscilloscope and re-tuning the frequencies.
@@ -72,6 +82,11 @@ float bpm = peak * (FS / n) * 60.0f;
 
 The result is then smoothed (80% old value, 20% new value) so the number on screen does not jump around.
 
+<p align="center">
+  <img src="images/oled_demo.gif" alt="OLED screen test driven by the STM32" width="260">
+</p>
+<p align="center"><em>Early test of the OLED screen driven by the STM32.</em></p>
+
 ### 4. SpO₂ calculation
 Oxygen-rich blood absorbs red and IR light differently. Comparing the pulse (AC) and steady (DC) parts of each colour gives a ratio **R**, which maps to an oxygen level.
 
@@ -83,6 +98,12 @@ return 110.0f - 25.0f * R;   // clamped to 70 to 100 %
 ### 5. 7-segment display board (CPLD)
 - The STM32 sends the reading over **UART**, through an **RS-485** link (a noise-resistant wired standard), to a CPLD board.
 - I wrote the **clock divider** and the **LED decoder** in **Verilog**. We first tried drawing the logic gates by hand, but switched to Verilog because it was faster to write and much easier to debug.
+
+<p align="center">
+  <img src="images/display_breadboard.jpg" alt="Display board prototype on breadboard" width="300">
+  <img src="images/display_board.jpg" alt="Finished display board showing a reading" width="300">
+</p>
+<p align="center"><em>Left: the display board prototyped on a breadboard. Right: the finished stripboard version showing a value sent from the STM32.</em></p>
 
 ---
 
@@ -118,6 +139,7 @@ Core/Src/
   seg7_test.c    Sends the reading to the 7-segment display board
   ssd1306*.c     OLED display driver (open-source library)
 Spo2.ioc         STM32CubeMX pin and peripheral set-up
+images/          Photos used in this README
 ```
 
 To build it, open the folder in **STM32CubeIDE** and build for the **Nucleo-L476RG**. The CPLD Verilog files are not included in this repository.
