@@ -1,6 +1,0 @@
-../Core/Src/spo2.c:31:6:SpO2_Init	4	static
-../Core/Src/spo2.c:39:6:SpO2_PWM_Callback	24	static
-../Core/Src/spo2.c:64:6:SpO2_ADC_Callback	16	static
-../Core/Src/spo2.c:92:7:compute_dc	24	static
-../Core/Src/spo2.c:98:7:compute_ac	24	static
-../Core/Src/spo2.c:107:7:compute_spo2	32	static
